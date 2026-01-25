@@ -222,16 +222,18 @@ The code trains models for 2 different sets of table extraction tasks:
 
 For a detailed description of these tasks and the models, please refer to the paper.
 
-To train, you need to ```cd``` to the ```src``` directory and specify: 1. the path to the dataset, 2. the task (detection or structure), and 3. the path to the config file, which contains the hyperparameters for the architecture and training.
+To train, you need to specify: 1. the path to the dataset, 2. the task (detection or structure), and 3. the path to the config file, which contains the hyperparameters for the architecture and training.
+
+**Note:** All commands below should be run from the **parent directory of the cloned repository** (eg: `parent_dir/table_transformer`).
 
 To train the detection model:
 ```
-python main.py --data_type detection --config_file detection_config.json --data_root_dir /path/to/detection_data
+python -m table_transformer.src.main --data_type detection --config_file detection_config.json --data_root_dir /path/to/detection_data
 ```
 
 To train the structure recognition model:
 ```
-python main.py --data_type structure --config_file structure_config.json --data_root_dir /path/to/structure_data
+python -m table_transformer.src.main --data_type structure --config_file structure_config.json --data_root_dir /path/to/structure_data
 ```
 
 ##  Evaluation
@@ -243,14 +245,16 @@ For more details on GriTS, please see our papers.
 
 To compute object detection metrics for the detection model:
 
+**Note:** All commands below should be run from the **parent directory of the cloned repository** (eg: `parent_dir/table_transformer`).
+
 ```
-python main.py --mode eval --data_type detection --config_file detection_config.json --data_root_dir /path/to/pascal_voc_detection_data --model_load_path /path/to/detection_model  
+python -m table_transformer.src.main --mode eval --data_type detection --config_file detection_config.json --data_root_dir /path/to/pascal_voc_detection_data --model_load_path /path/to/detection_model  
 ```
 
 To compute object detection and GriTS metrics for the structure recognition model:
 
 ```
-python main.py --mode eval --data_type structure --config_file structure_config.json --data_root_dir /path/to/pascal_voc_structure_data --model_load_path /path/to/structure_model --table_words_dir /path/to/json_table_words_data
+python -m table_transformer.src.main --mode eval --data_type structure --config_file structure_config.json --data_root_dir /path/to/pascal_voc_structure_data --model_load_path /path/to/structure_model --table_words_dir /path/to/json_table_words_data
 ```  
 
 Optionally you can add flags for things like controlling parallelization, saving detailed metrics, and saving visualizations:\
