@@ -1,11 +1,9 @@
 from collections import OrderedDict, defaultdict
 import json
 import argparse
-import sys
 import xml.etree.ElementTree as ET
 import os
 import random
-import io
 
 import torch
 from torchvision import transforms
@@ -13,16 +11,13 @@ from PIL import Image
 from fitz import Rect
 import numpy as np
 import pandas as pd
-import matplotlib
-#matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.patches import Patch
 
-from main import get_model
-import postprocess
-sys.path.append("../detr")
-from models import build_model
+from .main import get_model
+from . import postprocess
+from ..detr.models import build_model
 
 class MaxResize(object):
     def __init__(self, max_size=800):

@@ -2,7 +2,6 @@
 Copyright (C) 2021 Microsoft Corporation
 """
 import os
-import sys
 import random
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -15,9 +14,7 @@ import torch
 from torchvision import transforms
 from torchvision.transforms import functional as F
 
-# Project imports
-sys.path.append("detr")
-import datasets.transforms as R
+from ..detr.datasets import transforms as R
 
 
 def read_pascal_voc(xml_file: str, class_map=None):

@@ -21,12 +21,10 @@ import matplotlib.patches as patches
 from fitz import Rect
 from PIL import Image
 
-sys.path.append("../detr")
-import util.misc as utils
-from datasets.coco_eval import CocoEvaluator
-import postprocess
-import grits
-from grits import grits_con, grits_top, grits_loc
+from ..detr.util import misc as utils
+from ..detr.datasets.coco_eval import CocoEvaluator
+from . import postprocess, grits 
+from .grits import grits_con, grits_top, grits_loc
 
 
 structure_class_names = [
