@@ -249,7 +249,7 @@ def cells_to_grid(cells, key='bbox'):
         return [[]]
     num_rows = max([max(cell['row_nums']) for cell in cells])+1
     num_columns = max([max(cell['column_nums']) for cell in cells])+1
-    cell_grid = np.zeros((num_rows, num_columns)).tolist()
+    cell_grid = [["" for _ in range(num_columns)] for _ in range(num_rows)]
     for cell in cells:
         for row_num in cell['row_nums']:
             for column_num in cell['column_nums']:
