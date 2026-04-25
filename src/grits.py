@@ -267,7 +267,7 @@ def cells_to_relspan_grid(cells):
         return [[]]
     num_rows = max([max(cell['row_nums']) for cell in cells])+1
     num_columns = max([max(cell['column_nums']) for cell in cells])+1
-    cell_grid = np.zeros((num_rows, num_columns)).tolist()
+    cell_grid = [[[0, 0, 0, 0] for _ in range(num_columns)] for _ in range(num_rows)] 
     for cell in cells:
         min_row_num = min(cell['row_nums'])
         min_column_num = min(cell['column_nums'])
